@@ -44,7 +44,7 @@ system protections; ask your administrator if blocked.
 
 ## Settings and removal
 
-Choose **Open settings file…** from the ring's menu:
+Click the ring and choose **Open settings**:
 
 ```json
 {
@@ -60,7 +60,7 @@ that its internal quota endpoint works.
 On macOS the file is:
 `~/Library/Application Support/com.otherland.afterglow/config.json`.
 
-To uninstall, quit from the ring's menu, then remove the app from Applications
+To uninstall, quit from the ring's panel, then remove the app from Applications
 on macOS or use **Settings → Apps → Installed apps** on Windows.
 Your GitHub CLI login is untouched. On macOS you can also remove the settings
 folder above.
@@ -121,8 +121,9 @@ for testing the tray and credentials on each OS.
 ## How it works
 
 Afterglow is a tray-only Rust + Tauri 2 app. Application logic and tests live
-in [three Rust files](../src-tauri/src). No frontend JavaScript or webview
-window is shipped.
+in [four Rust files](../src-tauri/src). The only UI beyond the tray icon is one
+click-to-open panel, rendered from an inline HTML page served by an in-app
+protocol; there is no frontend build step.
 
 Each refresh invokes `gh` directly with separate arguments, without a shell:
 

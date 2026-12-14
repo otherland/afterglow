@@ -22,10 +22,15 @@ system tray and uses your existing GitHub CLI login.
 - See remaining credits, allowance, usage, and your next reset date.
 - Refreshes every ten minutes, or whenever you choose **Refresh now**.
 - Labels your balance **Low** below 20% remaining and **Critical** below 10%.
+- Click the ring to open a panel with a daily burn graph for the month (hover a
+  bar for that day's usage), your quota details, and Refresh, Open settings and
+  Quit buttons. History is recorded locally at each refresh (`history.json` in the
+  app config folder), so the graph fills in from first launch onward.
 - Uses your existing `gh auth` login. No token storage, backend, or telemetry.
 
-It's about 500 lines of Rust, including tests, with no frontend JavaScript or
-webview window. The numbers are your **monthly account balance**, not usage for
+It's a small Rust app with no frontend framework or network access from its one
+popup panel, which is a single inline HTML page plus a few lines of JavaScript.
+The numbers are your **monthly account balance**, not usage for
 one terminal session. AI credits aren't the same as a count of premium requests.
 
 ## Install
@@ -51,7 +56,7 @@ the app if you trust the download and your organization's policy allows it.
 Don't disable system protections. [Help with installation](docs/guide.md#installation-help).
 
 **3. Set your host if needed.** The default is `procode.ghe.com`.
-Choose **Open settings file…** from the ring's menu, edit the `hostname` value,
+Click the ring and choose **Open settings**, edit the `hostname` value,
 save, and choose **Refresh now**. Your `gh` login must match that host.
 Windows shows the percentage inside the menu, not beside the tray icon.
 

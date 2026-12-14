@@ -1,7 +1,8 @@
 # Afterglow
 
-Keep this app small, auditable, and tray-only. It uses Tauri 2 and Rust, with no
-frontend webview, server, telemetry, or token storage.
+Keep this app small, auditable, and tray-only. It uses Tauri 2 and Rust. The only
+webview is the click-to-open panel, served as inline HTML by an in-app protocol
+(no frontend build, server, telemetry, or token storage).
 
 Invoke GitHub CLI directly with argument arrays, never shell interpolation.
 Reuse existing `gh auth` credentials and specify the configured hostname on
