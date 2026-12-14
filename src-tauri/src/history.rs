@@ -148,11 +148,7 @@ pub fn html(days: &[Day], entitlement: f64, today: &str, panel: &str) -> String 
     const LEFT: f64 = 34.0;
     let plot = W - LEFT;
     let burns: Vec<f64> = days.iter().filter_map(|d| d.burn).collect();
-    let total = days
-        .iter()
-        .rev()
-        .find_map(|d| d.cumulative)
-        .unwrap_or(0.0);
+    let total = days.iter().rev().find_map(|d| d.cumulative).unwrap_or(0.0);
     let average = if burns.is_empty() {
         0.0
     } else {
@@ -162,8 +158,16 @@ pub fn html(days: &[Day], entitlement: f64, today: &str, panel: &str) -> String 
     let ceiling = nice_ceiling(peak * 1.05);
     let remaining_days = days.iter().filter(|d| d.date.as_str() > today).count() as f64;
     let projected = total + average * remaining_days;
-    let used_pct = if entitlement > 0.0 { (total / entitlement * 100.0).min(100.0) } else { 0.0 };
-    let projected_pct = if entitlement > 0.0 { projected / entitlement * 100.0 } else { 0.0 };
+    let used_pct = if entitlement > 0.0 {
+        (total / entitlement * 100.0).min(100.0)
+    } else {
+        0.0
+    };
+    let projected_pct = if entitlement > 0.0 {
+        projected / entitlement * 100.0
+    } else {
+        0.0
+    };
     let slot = plot / days.len().max(1) as f64;
     let y_of = |v: f64| H - v / ceiling * H;
 
@@ -205,7 +209,11 @@ pub fn html(days: &[Day], entitlement: f64, today: &str, panel: &str) -> String 
                 "<tspan class=\"tt\">{label}</tspan> · {} credits · {} total ({:.0}%)",
                 thousands(b),
                 thousands(c),
-                if entitlement > 0.0 { c / entitlement * 100.0 } else { 0.0 }
+                if entitlement > 0.0 {
+                    c / entitlement * 100.0
+                } else {
+                    0.0
+                }
             ),
             (None, Some(c)) => format!(
                 "<tspan class=\"tt\">{label}</tspan> · tracking began · {} total",
@@ -343,7 +351,9 @@ mod tests {
     fn ignores_other_periods_and_bad_dates() {
         let mut old = sample("2026-10-20", 900.0);
         old.resets = "2026-11-01".into();
-        assert!(month(&[old], "2026-12-01").iter().all(|d| d.cumulative.is_none()));
+        assert!(month(&[old], "2026-12-01")
+            .iter()
+            .all(|d| d.cumulative.is_none()));
         assert!(month(&[], "garbage").is_empty());
     }
 }

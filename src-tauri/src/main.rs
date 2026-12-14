@@ -88,7 +88,7 @@ impl Meter {
         }
         panel.push_str(
             r#"<div class="btns"><button id="refresh">Refresh now</button><button id="config">Open settings</button><button id="quit">Quit</button></div>
-<p class="foot">Afterglow 0.1.0 · Unofficial · 10-minute refresh</p>
+<p class="foot">Afterglow 0.1.1 · Unofficial · 10-minute refresh</p>
 <script>
 const act=n=>fetch('/action/'+n);
 document.getElementById('refresh').onclick=e=>{e.target.textContent='Refreshing…';act('refresh').then(()=>setTimeout(()=>location.reload(),3500))};
@@ -265,11 +265,7 @@ fn main() {
                 }
                 "/action/config" => {
                     if let Err(error) = open_config(&meter.config_path) {
-                        meter
-                            .status
-                            .lock()
-                            .unwrap_or_else(|e| e.into_inner())
-                            .error = Some(error);
+                        meter.status.lock().unwrap_or_else(|e| e.into_inner()).error = Some(error);
                     }
                     respond(204, Vec::new())
                 }
