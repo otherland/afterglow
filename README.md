@@ -4,7 +4,7 @@ I made Afterglow because I wanted to see how many Copilot credits I had left
 without having to look them up. It sits in your Mac's menu bar or Windows
 system tray and uses your existing GitHub CLI login.
 
-![Afterglow in the macOS menu bar, showing remaining Copilot credits and monthly quota details.](docs/hero.png)
+![Afterglow's panel open from the macOS menu bar, showing a daily credit burn graph, monthly quota details and actions.](docs/hero.png)
 
 **[Download for Mac — Apple Silicon](https://github.com/otherland/afterglow/releases/download/v0.1.0/Afterglow_0.1.0_aarch64.dmg)** ·
 **[Download for Windows — x64](https://github.com/otherland/afterglow/releases/download/v0.1.0/Afterglow_0.1.0_x64-setup.exe)**
