@@ -55,11 +55,12 @@ jobs:
           pattern: afterglow-*
           path: dist
           merge-multiple: true
-      - run: >
-          gh release create "$GITHUB_REF_NAME" dist/*
-          --repo "$GITHUB_REPOSITORY"
-          --title "Afterglow $GITHUB_REF_NAME"
-          --prerelease
-          --generate-notes
+      - run: |
+          shopt -s globstar
+          gh release create "$GITHUB_REF_NAME" dist/**/*.dmg dist/**/*.exe \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Afterglow $GITHUB_REF_NAME" \
+            --prerelease \
+            --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
